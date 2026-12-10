@@ -1,122 +1,67 @@
-import React from 'react';
-import './Footer.css';
-import { useNavigate } from 'react-router-dom';
-import {
-  Container,
-  Typography,
-  Grid,
-  IconButton,
-  Stack,
-  Divider,
-  Button,
-  Tooltip,
-} from '@mui/material';
-import { GitHub, LinkedIn, KeyboardArrowUp } from '@mui/icons-material';
+import { Link as RouterLink } from 'react-router-dom';
+import { Box, Button, Container, Divider, Grid, Link, Stack, Typography } from '@mui/material';
+import ArrowOutward from '@mui/icons-material/ArrowOutward';
+import navigation from '../../constants/navigation';
 import profile from '../../constants/profile';
+import Logo from './Logo';
 
-const navLinks = [
-  { text: 'Biografía', path: '/' },
-  { text: 'Servicios', path: '/services' },
-  { text: 'Cursos', path: '/courses' },
-  { text: 'Proyectos', path: '/projects' },
-  { text: 'Contacto', path: '/contact' },
-];
+const columnTitleSx = { color: 'text.secondary', display: 'block', mb: 2 };
+const linkSx = { color: 'text.primary', textDecoration: 'none', '&:hover': { color: 'primary.main' } };
 
-const Footer = () => {
-  const year = new Date().getFullYear();
-  const navigate = useNavigate();
-
-  return (
-    <footer className="footer-root">
-      <Container maxWidth="lg">
-        <Grid container spacing={4} className="footer-grid">
-          {/* Brand */}
-          <Grid item xs={12} md={4}>
-            <Typography variant="h5" className="footer-logo" onClick={() => navigate('/')}>
-              CMO
-            </Typography>
-            <Typography variant="body2" className="footer-tagline">
-              Desarrollador full stack senior · Consultor · Mentor<br />
-              Creando soluciones escalables desde 2018.
-            </Typography>
-            <Stack direction="row" spacing={0.5}>
-              <Tooltip title="GitHub">
-                <IconButton
-                  aria-label="GitHub"
-                  size="small"
-                  className="footer-social-btn"
-                  onClick={() => window.open(profile.contact.social.github, '_blank')}
-                >
-                  <GitHub fontSize="small" />
-                </IconButton>
-              </Tooltip>
-              <Tooltip title="LinkedIn">
-                <IconButton
-                  aria-label="LinkedIn"
-                  size="small"
-                  className="footer-social-btn"
-                  onClick={() => window.open(profile.contact.social.linkedin, '_blank')}
-                >
-                  <LinkedIn fontSize="small" />
-                </IconButton>
-              </Tooltip>
-            </Stack>
-          </Grid>
-
-          {/* Enlaces rápidos */}
-          <Grid item xs={12} md={4}>
-            <Typography variant="subtitle2" className="footer-col-heading">Enlaces rápidos</Typography>
-            <Stack spacing={1.2}>
-              {navLinks.map((link) => (
-                <Typography
-                  key={link.text}
-                  variant="body2"
-                  className="footer-nav-link"
-                  onClick={() => navigate(link.path)}
-                >
-                  {link.text}
-                </Typography>
-              ))}
-            </Stack>
-          </Grid>
-
-          {/* Trabajemos juntos */}
-          <Grid item xs={12} md={4}>
-            <Typography variant="subtitle2" className="footer-col-heading">Trabajemos juntos</Typography>
-            <Typography variant="body2" className="footer-cta-text">
-              Disponible para consultoría, proyectos independientes y puestos de tiempo completo.
-            </Typography>
-            <Button
-              variant="outlined"
-              size="small"
-              className="footer-cta-btn"
-              onClick={() => navigate('/contact')}
-            >
-              Contáctame
-            </Button>
-          </Grid>
+const Footer = () => (
+  <Box component="footer" sx={{ mt: 'auto', borderTop: '1px solid', borderColor: 'divider', bgcolor: 'background.default' }}>
+    <Container maxWidth="lg" sx={{ py: { xs: 8, md: 10 } }}>
+      <Grid container spacing={{ xs: 6, md: 4 }}>
+        <Grid size={{ xs: 12, md: 6 }}>
+          <Typography variant="h2" component="p" sx={{ maxWidth: 520, mb: 3 }}>
+            ¿Tienes un proyecto o una idea?{' '}
+            <Box component="span" sx={{ fontStyle: 'italic', color: 'primary.main' }}>Hablemos.</Box>
+          </Typography>
+          <Button component={RouterLink} to="/contacto" variant="contained" size="large" endIcon={<ArrowOutward />}>
+            Escríbeme
+          </Button>
         </Grid>
 
-        <Divider className="footer-divider" />
+        <Grid size={{ xs: 6, md: 3 }}>
+          <Typography variant="overline" sx={columnTitleSx}>Explorar</Typography>
+          <Stack spacing={1.25}>
+            {navigation.map((item) => (
+              <Link key={item.to} component={RouterLink} to={item.to} sx={linkSx}>
+                {item.label}
+              </Link>
+            ))}
+          </Stack>
+        </Grid>
 
-        <div className="footer-bottom">
-          <Typography variant="body2" className="footer-copyright">
-            &copy; {year} Cesar Muñoz Ocampo. Todos los derechos reservados.
-          </Typography>
-          <Tooltip title="Volver al inicio">
-            <IconButton
-              aria-label="Volver al inicio"
-              size="small"
-              className="footer-back-top"
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            >
-              <KeyboardArrowUp />
-            </IconButton>
-          </Tooltip>
-        </div>
-      </Container>
-    </footer>
-  );
-};
+        <Grid size={{ xs: 6, md: 3 }}>
+          <Typography variant="overline" sx={columnTitleSx}>Contacto</Typography>
+          <Stack spacing={1.25}>
+            <Link href={`mailto:${profile.contact.email}`} sx={{ ...linkSx, wordBreak: 'break-all' }}>
+              Correo
+            </Link>
+            <Link href={profile.contact.social.linkedin} target="_blank" rel="noreferrer" sx={linkSx}>
+              LinkedIn ↗
+            </Link>
+            <Link href={profile.contact.social.github} target="_blank" rel="noreferrer" sx={linkSx}>
+              GitHub ↗
+            </Link>
+            <Link href={profile.contact.cvPdf} target="_blank" rel="noreferrer" sx={linkSx}>
+              Currículum (PDF) ↗
+            </Link>
+          </Stack>
+        </Grid>
+      </Grid>
+
+      <Divider sx={{ my: 6 }} />
+
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ justifyContent: 'space-between', alignItems: { sm: 'center' } }}>
+        <Logo />
+        <Typography variant="body2" color="text.secondary">
+          © {new Date().getFullYear()} {profile.personalInfo.name}. Escrito y construido con React.
+        </Typography>
+      </Stack>
+    </Container>
+  </Box>
+);
 
 export default Footer;

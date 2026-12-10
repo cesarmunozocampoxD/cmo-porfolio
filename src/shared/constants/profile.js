@@ -1,11 +1,9 @@
-import profilePhoto from '../assets/img/photo.jpg';
-
 const profile = {
   personalInfo: {
     name: 'Cesar Muñoz Ocampo',
     title: 'Desarrollador full stack senior',
     tagline:
-      'Creando aplicaciones web escalables y soluciones en la nube; disponible para consultoría y mentoría.',
+      'Escribo y enseño sobre desarrollo, arquitectura de software e inteligencia artificial; disponible para consultoría y mentoría.',
     aboutMe:
       'Soy un desarrollador full stack senior con sólida experiencia en el diseño y desarrollo de aplicaciones web y microservicios. ' +
       'Me especializo en crear soluciones escalables y eficientes, tanto en frontend como en backend, trabajando con entornos de nube y metodologías modernas de desarrollo. ' +
@@ -18,7 +16,6 @@ const profile = {
       'A lo largo de ese recorrido, el trabajo ágil y la colaboración con equipos multidisciplinarios han sido fundamentales en mi manera de desarrollar software. Cada proyecto ha fortalecido mi capacidad para resolver problemas de forma proactiva, comunicar ideas técnicas y adaptarme a distintos desafíos. La formación continua en computación en la nube y el aprendizaje del inglés también han ampliado los entornos y conversaciones en los que puedo contribuir.',
       'Hoy me considero un desarrollador full stack con amplia experiencia en Java y una sólida perspectiva de backend y nube. Mi trabajo reúne Java, Python, servicios distribuidos, datos, contenedores, infraestructura como código, calidad de código y prácticas modernas de entrega. Más que acumular tecnologías, busco comprender cómo cada una puede ayudar a crear software eficiente, confiable y verdaderamente útil.',
     ],
-    photo: profilePhoto,
     stats: [
       { label: 'Años de experiencia', value: '7+' },
       { label: 'Proyectos entregados', value: '20+' },
