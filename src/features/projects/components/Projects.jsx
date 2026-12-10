@@ -1,113 +1,62 @@
-import React from 'react';
-import './Projects.css';
-import {
-  Container,
-  Typography,
-  Grid,
-  Card,
-  CardContent,
-  Button,
-  Stack,
-  Chip,
-  Tooltip,
-} from '@mui/material';
-import { GitHub, PictureAsPdf, Launch } from '@mui/icons-material';
+import { Box, Button, Card, Chip, Container, Grid, Stack, Typography } from '@mui/material';
+import { GitHub, Launch, PictureAsPdf } from '@mui/icons-material';
+import PageHeader from '../../../shared/components/ui/PageHeader';
+import useDocumentTitle from '../../../shared/hooks/useDocumentTitle';
 import profile from '../../../shared/constants/profile';
 
 const Projects = () => {
+  useDocumentTitle('Proyectos');
   return (
-    <section className="projects-root">
-      <Container maxWidth="lg">
-        <div className="projects-header">
-          <Typography variant="overline" className="projects-overline">My Work</Typography>
-          <Typography variant="h3" component="h2" className="projects-title">Projects</Typography>
-          <Typography variant="body1" color="text.secondary" className="projects-subtitle">
-            A selection of personal and professional projects showcasing my technical range.
-          </Typography>
-        </div>
-
-        <Grid container spacing={3} justifyContent="center">
+    <>
+      <PageHeader
+        eyebrow="Proyectos"
+        title="Cosas que he construido"
+        description="Una selección de proyectos personales y profesionales que reflejan mi experiencia técnica."
+      />
+      <Container maxWidth="lg" sx={{ py: { xs: 6, md: 8 } }}>
+        <Grid container spacing={3}>
           {profile.projects.map((project, index) => (
-            <Grid item xs={12} sm={6} md={4} key={index}>
-              <Card elevation={0} className="projects-card">
-                <div className={`projects-thumb projects-thumb--${index % 5}`}>
-                  <Typography variant="h6" className="projects-thumb-title">
-                    {project.title}
+            <Grid key={project.title} size={{ xs: 12, md: 4 }}>
+              <Card sx={{ height: '100%', display: 'flex', flexDirection: 'column', p: { xs: 3, md: 3.5 } }}>
+                <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'flex-start', mb: 3 }}>
+                  <Typography
+                    aria-hidden="true"
+                    sx={{ fontFamily: (t) => t.typography.fontFamilySerif, fontStyle: 'italic', fontSize: '2.75rem', lineHeight: 1, color: 'primary.main' }}
+                  >
+                    {String(index + 1).padStart(2, '0')}
                   </Typography>
-                  {project.isPrivate && (
-                    <Chip
-                      label="Private"
-                      size="small"
-                      color="warning"
-                      className="projects-private-badge"
-                    />
+                  {project.isPrivate && <Chip label="Privado" size="small" variant="outlined" />}
+                </Stack>
+                <Typography variant="h4" component="h2">{project.title}</Typography>
+                <Typography color="text.secondary" sx={{ mt: 1.5, mb: 3 }}>{project.desc}</Typography>
+                <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 0.75, mb: 3 }}>
+                  {project.techStack.map((tech) => (
+                    <Chip key={tech} label={tech} size="small" sx={{ bgcolor: 'background.subtle' }} />
+                  ))}
+                </Stack>
+                <Box sx={{ mt: 'auto', display: 'flex', flexWrap: 'wrap', gap: 1 }}>
+                  {project.demoLink && (
+                    <Button variant="contained" size="small" startIcon={<Launch />} href={project.demoLink} target="_blank" rel="noreferrer">
+                      Demo
+                    </Button>
                   )}
-                </div>
-
-                <CardContent className="projects-card-content">
-                  <Typography variant="body2" color="text.secondary" className="projects-desc">
-                    {project.desc}
-                  </Typography>
-
-                  <Stack direction="row" flexWrap="wrap" gap={0.6} className="projects-tech-row">
-                    {project.techStack.map((tech) => (
-                      <Chip
-                        key={tech}
-                        label={tech}
-                        size="small"
-                        variant="outlined"
-                        color="primary"
-                        className="projects-tech-chip"
-                      />
-                    ))}
-                  </Stack>
-
-                  <Stack direction="row" spacing={1} justifyContent="center">
-                    <Tooltip title="View PDF">
-                      <Button
-                        variant="outlined"
-                        size="small"
-                        startIcon={<PictureAsPdf />}
-                        className="projects-action-btn"
-                        onClick={() => window.open(project.pdfLink, '_blank')}
-                      >
-                        Docs
-                      </Button>
-                    </Tooltip>
-                    {project.githubLink && !project.isPrivate && (
-                      <Tooltip title="GitHub">
-                        <Button
-                          variant="outlined"
-                          size="small"
-                          startIcon={<GitHub />}
-                          className="projects-action-btn"
-                          onClick={() => window.open(project.githubLink, '_blank')}
-                        >
-                          Code
-                        </Button>
-                      </Tooltip>
-                    )}
-                    {project.demoLink && (
-                      <Tooltip title="Live Demo">
-                        <Button
-                          variant="contained"
-                          size="small"
-                          startIcon={<Launch />}
-                          className="projects-action-btn"
-                          onClick={() => window.open(project.demoLink, '_blank')}
-                        >
-                          Demo
-                        </Button>
-                      </Tooltip>
-                    )}
-                  </Stack>
-                </CardContent>
+                  {project.githubLink && !project.isPrivate && (
+                    <Button variant="outlined" size="small" startIcon={<GitHub />} href={project.githubLink} target="_blank" rel="noreferrer">
+                      Código
+                    </Button>
+                  )}
+                  {project.pdfLink && (
+                    <Button size="small" startIcon={<PictureAsPdf />} href={project.pdfLink} target="_blank" rel="noreferrer" sx={{ color: 'text.secondary' }}>
+                      Documentación
+                    </Button>
+                  )}
+                </Box>
               </Card>
             </Grid>
           ))}
         </Grid>
       </Container>
-    </section>
+    </>
   );
 };
 

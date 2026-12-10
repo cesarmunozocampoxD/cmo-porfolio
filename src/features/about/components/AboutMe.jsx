@@ -1,265 +1,136 @@
-import React from 'react';
-import './AboutMe.css';
-import { useNavigate } from 'react-router-dom';
-import {
-  Container,
-  Typography,
-  Avatar,
-  Button,
-  Grid,
-  Chip,
-  Card,
-  Stack,
-  Divider,
-} from '@mui/material';
-import {
-  GitHub,
-  LinkedIn,
-  Email,
-  PictureAsPdf,
-  SchoolOutlined,
-  WorkOutline,
-} from '@mui/icons-material';
+import { Link as RouterLink } from 'react-router-dom';
+import { Box, Button, Chip, Container, Stack, Typography } from '@mui/material';
+import { Email, GitHub, LinkedIn, PictureAsPdf } from '@mui/icons-material';
+import useDocumentTitle from '../../../shared/hooks/useDocumentTitle';
 import profile from '../../../shared/constants/profile';
-import ViewCounter from '../../../shared/components/ui/ViewCounter';
 
-const typeKey = (t) => t.toLowerCase().replace(/[^a-z]/g, '');
+const { personalInfo, experience, education, skills, contact } = profile;
 
-const AboutMe = () => {
-  const navigate = useNavigate();
-
-  return (
-    <main>
-      <ViewCounter variant="badge" position="fixed" showIcon />
-
-      {/* -- Hero -- */}
-      <section className="about-hero">
-        <Container maxWidth="md" className="about-hero-inner">
-          <div className="about-avatar-wrapper">
-            <Avatar
-              alt={profile.personalInfo.name}
-              src={profile.personalInfo.photo}
-              className="about-avatar"
-            />
-          </div>
-
-          <Typography
-            variant="h2"
-            component="h1"
-            className="animate-fadeInUp about-hero-name"
-          >
-            Hi, I&apos;m <span className="gradient-text">{profile.personalInfo.name}</span>
-          </Typography>
-
-          <Typography variant="h5" className="animate-fadeInUp delay-1 about-hero-subtitle">
-            {profile.personalInfo.title}
-          </Typography>
-
-          <Typography variant="body1" className="animate-fadeInUp delay-2 about-hero-tagline">
-            {profile.personalInfo.tagline}
-          </Typography>
-
-          <Stack
-            direction="row"
-            spacing={{ xs: 1.5, md: 3 }}
-            justifyContent="center"
-            flexWrap="wrap"
-            className="animate-fadeInUp delay-2 about-stats-row"
-          >
-            {profile.personalInfo.stats.map((stat) => (
-              <div key={stat.label} className="about-stat-card">
-                <Typography variant="h3" className="about-stat-value">{stat.value}</Typography>
-                <Typography variant="caption" className="about-stat-label">{stat.label}</Typography>
-              </div>
-            ))}
-          </Stack>
-
-          <Stack
-            direction={{ xs: 'column', sm: 'row' }}
-            spacing={2}
-            justifyContent="center"
-            className="animate-fadeInUp delay-3"
-          >
-            <Button
-              variant="contained"
-              size="large"
-              className="about-cta-primary"
-              onClick={() => navigate('/contact')}
-            >
-              Contact Me
-            </Button>
-            <Button
-              variant="outlined"
-              size="large"
-              startIcon={<PictureAsPdf />}
-              className="about-cta-cv"
-              onClick={() => window.open(profile.contact.cvPdf, '_blank')}
-            >
-              Download CV
-            </Button>
-          </Stack>
-        </Container>
-      </section>
-
-      {/* -- About Me -- */}
-      <Container maxWidth="lg" className="about-section">
-        <Grid container justifyContent="center">
-          <Grid item xs={12} md={8}>
-            <div className="section-header">
-              <Typography variant="h4" component="h2" className="section-title">About Me</Typography>
-            </div>
-            <Typography variant="body1" color="text.secondary" className="about-bio">
-              {profile.personalInfo.aboutMe}
-            </Typography>
-            <Stack direction="row" spacing={1.5} justifyContent="center" className="about-social-row">
-              <Button variant="outlined" size="small" startIcon={<GitHub />}
-                onClick={() => window.open(profile.contact.social.github, '_blank')}>
-                GitHub
-              </Button>
-              <Button variant="outlined" size="small" startIcon={<LinkedIn />}
-                onClick={() => window.open(profile.contact.social.linkedin, '_blank')}>
-                LinkedIn
-              </Button>
-              <Button variant="outlined" size="small" startIcon={<Email />}
-                href={`mailto:${profile.contact.email}`}>
-                Email
-              </Button>
-            </Stack>
-          </Grid>
-        </Grid>
-      </Container>
-
-      <Divider />
-
-      {/* -- Experience -- */}
-      <div className="about-dark-section">
-        <Container maxWidth="lg" className="about-section">
-          <div className="section-header">
-            <Typography variant="h4" component="h2" className="section-title">Experience</Typography>
-            <Typography variant="body1" color="text.secondary" className="section-subtitle">
-              My professional journey and career milestones
-            </Typography>
-          </div>
-
-          <div className="about-timeline">
-            {profile.experience.map((exp, index) => {
-              const isRight = index % 2 !== 0;
-              const key = typeKey(exp.type);
-              return (
-                <Grid
-                  container
-                  key={index}
-                  className="about-timeline-item"
-                  justifyContent={isRight ? 'flex-end' : 'flex-start'}
-                >
-                  <div className="about-timeline-dot" />
-                  <Grid
-                    item xs={12} md={5}
-                    className={[
-                      'about-timeline-col',
-                      isRight ? 'about-timeline-col--right' : 'about-timeline-col--left',
-                    ].join(' ')}
-                  >
-                    <Card elevation={0} className={`about-exp-card about-exp-card--${key}`}>
-                      <Stack
-                        direction="row"
-                        alignItems="center"
-                        justifyContent="space-between"
-                        className="about-exp-meta"
-                      >
-                        <Typography variant="caption" color="text.secondary" className="about-exp-period">
-                          {exp.period}
-                        </Typography>
-                        <Chip
-                          label={exp.type}
-                          size="small"
-                          className={`about-type-chip about-type-chip--${key}`}
-                        />
-                      </Stack>
-                      <Stack direction="row" alignItems="center" spacing={1} className="about-exp-title-row">
-                        <WorkOutline className="about-exp-icon" />
-                        <Typography variant="h6" color="primary" className="about-exp-title">
-                          {exp.title}
-                        </Typography>
-                      </Stack>
-                      <Typography variant="body2" color="text.secondary" className="about-exp-company">
-                        {exp.institution}
-                      </Typography>
-                      <Typography variant="body2" color="text.secondary" className="about-exp-desc">
-                        {exp.description}
-                      </Typography>
-                    </Card>
-                  </Grid>
-                </Grid>
-              );
-            })}
-          </div>
-        </Container>
-      </div>
-
-      <Divider />
-
-      {/* -- Education -- */}
-      <Container maxWidth="lg" className="about-section">
-        <div className="section-header">
-          <Typography variant="h4" component="h2" className="section-title">Academic Background</Typography>
-          <Typography variant="body1" color="text.secondary" className="section-subtitle">
-            Academic background and continuous learning
+const Timeline = ({ items, detailKey }) => (
+  <Box component="ol" sx={{ listStyle: 'none', p: 0, m: 0 }}>
+    {items.map((item) => (
+      <Box
+        component="li"
+        key={`${item.title}-${item.period}`}
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: { xs: '1fr', md: '220px 1fr' },
+          gap: { xs: 1, md: 4 },
+          py: 4,
+          borderTop: '1px solid',
+          borderColor: 'divider',
+        }}
+      >
+        <Typography variant="overline" component="p" color="text.secondary" sx={{ pt: { md: 0.5 } }}>
+          {item.period}
+        </Typography>
+        <div>
+          <Typography variant="h4" component="h3">{item.title}</Typography>
+          <Typography color="primary" sx={{ fontWeight: 500, mt: 0.5 }}>{item.institution}</Typography>
+          <Typography color="text.secondary" sx={{ mt: 1.5, maxWidth: 640 }}>
+            {item[detailKey] ?? item.description}
           </Typography>
         </div>
-        <Grid container spacing={3} justifyContent="center">
-          {profile.education.map((edu, index) => {
-            const key = typeKey(edu.type);
-            return (
-              <Grid item xs={12} sm={6} md={4} key={index}>
-                <Card elevation={0} className={`about-edu-card about-edu-card--${key}`}>
-                  <div className={`about-edu-icon-box about-edu-icon-box--${key}`}>
-                    <SchoolOutlined className="about-edu-icon" />
-                  </div>
-                  <Typography variant="caption" color="text.secondary" className="about-edu-period">
-                    {edu.period}
-                  </Typography>
-                  <Typography variant="h6" className="about-edu-title">{edu.title}</Typography>
-                  <Typography variant="body2" color="text.secondary" className="about-edu-company">
-                    {edu.institution}
-                  </Typography>
-                  <Typography variant="body2" color="text.secondary" className="about-edu-desc">
-                    {edu.description}
-                  </Typography>
-                </Card>
-              </Grid>
-            );
-          })}
-        </Grid>
+      </Box>
+    ))}
+  </Box>
+);
+
+const AboutMe = () => {
+  useDocumentTitle('Sobre mí');
+  return (
+    <>
+      <Box component="header" sx={{ borderBottom: '1px solid', borderColor: 'divider' }}>
+        <Container maxWidth="lg" sx={{ py: { xs: 6, md: 12 } }}>
+          <Typography variant="overline" component="p" color="primary" sx={{ mb: 2 }}>
+            Una autobiografía profesional
+          </Typography>
+          <Typography variant="h1" sx={{ fontSize: 'clamp(2.75rem, 7vw, 5.75rem)' }}>{personalInfo.name}</Typography>
+          <Typography
+            sx={{ mt: 3, maxWidth: 720, fontFamily: (t) => t.typography.fontFamilySerif, fontSize: { xs: '1.3rem', md: '1.6rem' }, lineHeight: 1.45, color: 'text.secondary' }}
+          >
+            Una historia de curiosidad, aprendizaje constante y una carrera que evolucionó desde la
+            creación de sitios web hasta el diseño de servicios para la nube.
+          </Typography>
+        </Container>
+      </Box>
+
+      <Container maxWidth="md" sx={{ py: { xs: 6, md: 10 } }}>
+        <Typography variant="overline" component="p" color="text.secondary">Mi historia</Typography>
+        <Typography variant="h2" sx={{ mt: 1, mb: 5 }}>Cómo aprendí a crear soluciones</Typography>
+
+        <Box sx={{ fontFamily: (t) => t.typography.fontFamilySerif, fontSize: { xs: '1.15rem', md: '1.25rem' }, lineHeight: 1.75 }}>
+          {personalInfo.biography.map((paragraph, index) => (
+            <Box
+              component="p"
+              key={paragraph}
+              sx={{
+                my: 3,
+                ...(index === 0 && {
+                  '&::first-letter': { float: 'left', fontSize: '4.2em', lineHeight: 0.85, pr: 1.25, pt: 0.75, color: 'primary.main' },
+                }),
+              }}
+            >
+              {paragraph}
+            </Box>
+          ))}
+        </Box>
+
+        <Box
+          component="blockquote"
+          sx={{ mx: 0, my: 8, pl: { xs: 3, md: 4 }, borderLeft: '3px solid', borderColor: 'primary.main' }}
+        >
+          <Typography sx={{ fontFamily: (t) => t.typography.fontFamilySerif, fontStyle: 'italic', fontSize: { xs: '1.5rem', md: '1.9rem' }, lineHeight: 1.4 }}>
+            “Java ha sido uno de los pilares más sólidos de mi carrera. Python y la infraestructura
+            como código están ampliando mi manera de diseñar servicios y pensar en la nube.”
+          </Typography>
+        </Box>
+
+        <Typography sx={{ fontFamily: (t) => t.typography.fontFamilySerif, fontSize: { xs: '1.15rem', md: '1.25rem' }, lineHeight: 1.75, '& a': { color: 'primary.main' } }}>
+          En el siguiente capítulo de mi historia quiero continuar creciendo hacia la arquitectura de
+          software mientras comparto lo que he aprendido mediante{' '}
+          <RouterLink to="/blog">artículos</RouterLink> y <RouterLink to="/cursos">cursos</RouterLink>.
+          También busco ofrecer consultoría técnica y desarrollar proyectos independientes en los que
+          pueda reunir mi experiencia, perspectiva de nube y enfoque colaborativo.
+        </Typography>
       </Container>
 
-      <Divider />
+      <Box sx={{ bgcolor: 'background.paper', borderBlock: '1px solid', borderColor: 'divider' }}>
+        <Container maxWidth="lg" sx={{ py: { xs: 8, md: 12 } }}>
+          <Typography variant="overline" component="p" color="primary">Trayectoria</Typography>
+          <Typography variant="h2" sx={{ mt: 1, mb: 5 }}>Experiencia</Typography>
+          <Timeline items={experience} detailKey="autobiography" />
 
-      {/* -- Skills -- */}
-      <div className="about-dark-section">
-        <Container maxWidth="lg" className="about-section">
-          <div className="section-header">
-            <Typography variant="h4" component="h2" className="section-title">
-              Skills &amp; Technologies
-            </Typography>
-            <Typography variant="body1" color="text.secondary" className="section-subtitle">
-              Technologies and tools I work with daily
-            </Typography>
-          </div>
-          <div className="about-skills-cloud">
-            {profile.skills.map((skill) => (
-              <Chip
-                key={skill}
-                label={skill}
-                variant="outlined"
-                color="primary"
-                className="about-skill-chip"
-              />
+          <Typography variant="h2" sx={{ mt: { xs: 8, md: 10 }, mb: 5 }}>Formación</Typography>
+          <Timeline items={education} detailKey="description" />
+
+          <Typography variant="h2" sx={{ mt: { xs: 8, md: 10 }, mb: 4 }}>Herramientas</Typography>
+          <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
+            {skills.map((skill) => (
+              <Chip key={skill} label={skill} variant="outlined" />
             ))}
-          </div>
+          </Stack>
         </Container>
-      </div>
-    </main>
+      </Box>
+
+      <Container maxWidth="md" sx={{ py: { xs: 8, md: 12 }, textAlign: 'center' }}>
+        <Typography variant="h2">Sigamos conversando</Typography>
+        <Stack direction="row" sx={{ justifyContent: 'center', flexWrap: 'wrap', gap: 1.5, mt: 4 }}>
+          <Button component={RouterLink} to="/contacto" variant="contained" startIcon={<Email />}>
+            Escríbeme
+          </Button>
+          <Button variant="outlined" startIcon={<LinkedIn />} href={contact.social.linkedin} target="_blank" rel="noreferrer">
+            LinkedIn
+          </Button>
+          <Button variant="outlined" startIcon={<GitHub />} href={contact.social.github} target="_blank" rel="noreferrer">
+            GitHub
+          </Button>
+          <Button startIcon={<PictureAsPdf />} href={contact.cvPdf} target="_blank" rel="noreferrer" sx={{ color: 'text.secondary' }}>
+            Ver mi CV
+          </Button>
+        </Stack>
+      </Container>
+    </>
   );
 };
 

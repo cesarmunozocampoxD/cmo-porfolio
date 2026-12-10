@@ -1,5 +1,5 @@
-import React, { useState, useRef } from 'react';
-import './ContactForm.css';
+import { useState, useRef } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import emailjs from '@emailjs/browser';
 import {
   TextField,
@@ -8,14 +8,16 @@ import {
   CircularProgress,
   Snackbar,
   Alert,
+  Box,
 } from '@mui/material';
 import SendIcon from '@mui/icons-material/Send';
+import profile from '../../../shared/constants/profile';
 
 const SUBJECTS = [
-  { value: 'general',    label: 'General Inquiry' },
-  { value: 'consulting', label: 'Consulting Request' },
-  { value: 'course',     label: 'Course Enrollment' },
-  { value: 'hiring',     label: 'Job Opportunity' },
+  { value: 'general', label: 'Consulta general' },
+  { value: 'consulting', label: 'Solicitud de consultoría' },
+  { value: 'course', label: 'Inscripción a un curso' },
+  { value: 'hiring', label: 'Oportunidad laboral' },
 ];
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -25,10 +27,22 @@ const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || '';
 const EMAILJS_PUBLIC_KEY  = import.meta.env.VITE_EMAILJS_PUBLIC_KEY  || '';
 
 const initialForm   = { name: '', email: '', subject: 'general', message: '' };
+
+const formFromParams = (params) => {
+  const subject = params.get('asunto');
+  const course = params.get('curso');
+  return {
+    ...initialForm,
+    subject: SUBJECTS.some((s) => s.value === subject) ? subject : initialForm.subject,
+    message: course ? `Hola, César. Me interesa el curso «${course}».` : '',
+  };
+};
+
 const initialErrors = { name: '', email: '', message: '' };
 
 const ContactForm = () => {
-  const [form,     setForm]     = useState(initialForm);
+  const [params] = useSearchParams();
+  const [form,     setForm]     = useState(() => formFromParams(params));
   const [errors,   setErrors]   = useState(initialErrors);
   const [loading,  setLoading]  = useState(false);
   const [snackbar, setSnackbar] = useState({ open: false, severity: 'success', message: '' });
@@ -38,17 +52,17 @@ const ContactForm = () => {
     const next = { name: '', email: '', message: '' };
     let valid = true;
     if (!form.name.trim()) {
-      next.name = 'Name is required.'; valid = false;
+      next.name = 'El nombre es obligatorio.'; valid = false;
     }
     if (!form.email.trim()) {
-      next.email = 'Email is required.'; valid = false;
+      next.email = 'El correo electrónico es obligatorio.'; valid = false;
     } else if (!EMAIL_REGEX.test(form.email)) {
-      next.email = 'Please enter a valid email address.'; valid = false;
+      next.email = 'Ingresa una dirección de correo válida.'; valid = false;
     }
     if (!form.message.trim()) {
-      next.message = 'Message is required.'; valid = false;
+      next.message = 'El mensaje es obligatorio.'; valid = false;
     } else if (form.message.trim().length < 10) {
-      next.message = 'Message must be at least 10 characters.'; valid = false;
+      next.message = 'El mensaje debe tener al menos 10 caracteres.'; valid = false;
     }
     setErrors(next);
     return valid;
@@ -71,50 +85,53 @@ const ContactForm = () => {
           EMAILJS_SERVICE_ID,
           EMAILJS_TEMPLATE_ID,
           formRef.current,
-          EMAILJS_PUBLIC_KEY,
+          { publicKey: EMAILJS_PUBLIC_KEY },
         );
-        setSnackbar({ open: true, severity: 'success', message: "Message sent! I'll get back to you soon." });
+        setSnackbar({ open: true, severity: 'success', message: 'Mensaje enviado. Me pondré en contacto contigo pronto.' });
         setForm(initialForm);
         setErrors(initialErrors);
-      } catch {
-        setSnackbar({ open: true, severity: 'error', message: 'Failed to send message. Please try emailing me directly.' });
+      } catch (error) {
+        console.error(
+          `EmailJS no pudo enviar el mensaje. Estado: ${error?.status ?? 'desconocido'}. Detalle: ${error?.text ?? 'sin detalle'}`,
+        );
+        setSnackbar({ open: true, severity: 'error', message: 'No fue posible enviar el mensaje. Intenta escribirme directamente por correo.' });
       } finally {
         setLoading(false);
       }
     } else {
       const subjectLabel = SUBJECTS.find((s) => s.value === form.subject)?.label || form.subject;
-      const mailtoUrl = `mailto:cesar_munozocampo@hotmail.com?subject=${encodeURIComponent(subjectLabel)}&body=${encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`)}`;
+      const mailtoUrl = `mailto:${profile.contact.email}?subject=${encodeURIComponent(subjectLabel)}&body=${encodeURIComponent(`Nombre: ${form.name}\nCorreo electrónico: ${form.email}\n\n${form.message}`)}`;
       window.location.href = mailtoUrl;
     }
   };
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit} noValidate className="contact-form">
+    <Box component="form" ref={formRef} onSubmit={handleSubmit} noValidate sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
       <TextField
         fullWidth
-        label="Name"
+        label="Nombre"
         name="name"
         value={form.name}
         onChange={handleChange}
         error={Boolean(errors.name)}
         helperText={errors.name}
-        inputProps={{ maxLength: 100 }}
+        slotProps={{ htmlInput: { maxLength: 100 } }}
       />
       <TextField
         fullWidth
-        label="Email"
+        label="Correo electrónico"
         name="email"
         type="email"
         value={form.email}
         onChange={handleChange}
         error={Boolean(errors.email)}
         helperText={errors.email}
-        inputProps={{ maxLength: 200 }}
+        slotProps={{ htmlInput: { maxLength: 200 } }}
       />
       <TextField
         fullWidth
         select
-        label="Subject"
+        label="Asunto"
         name="subject"
         value={form.subject}
         onChange={handleChange}
@@ -127,13 +144,13 @@ const ContactForm = () => {
         fullWidth
         multiline
         rows={5}
-        label="Message"
+        label="Mensaje"
         name="message"
         value={form.message}
         onChange={handleChange}
         error={Boolean(errors.message)}
         helperText={errors.message}
-        inputProps={{ maxLength: 2000 }}
+        slotProps={{ htmlInput: { maxLength: 2000 } }}
       />
       <Button
         type="submit"
@@ -142,9 +159,9 @@ const ContactForm = () => {
         fullWidth
         disabled={loading}
         endIcon={loading ? <CircularProgress size={18} color="inherit" /> : <SendIcon />}
-        className="contact-form-submit"
+        sx={{ py: 1.5 }}
       >
-        {loading ? 'Sending\u2026' : 'Send Message'}
+        {loading ? 'Enviando\u2026' : 'Enviar mensaje'}
       </Button>
 
       <Snackbar
@@ -157,12 +174,12 @@ const ContactForm = () => {
           onClose={() => setSnackbar((prev) => ({ ...prev, open: false }))}
           severity={snackbar.severity}
           variant="filled"
-          className="contact-form-alert"
+          sx={{ width: '100%' }}
         >
           {snackbar.message}
         </Alert>
       </Snackbar>
-    </form>
+    </Box>
   );
 };
 

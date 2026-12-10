@@ -1,7 +1,8 @@
 # cmo-porfolio — AI Guide
 
-**What it is:** Personal portfolio site for César Muñoz Ocampo — a single-page React app that
-showcases projects, experience and contact. Deployed to GitHub Pages.
+**What it is:** Personal platform for César Muñoz Ocampo — a single-page React app with articles,
+courses, services, projects and contact. Its editorial focus is **software development, software
+architecture and AI** (`src/shared/constants/topics.js`). Deployed to GitHub Pages.
 
 ## Stack
 
@@ -19,6 +20,10 @@ No TypeScript, no test runner (yet), no typecheck step.
 ## Architecture
 
 - `src/` — the app: components, pages/sections, assets. Entry is `src/main.jsx` → `index.html`.
+- `src/content/` — blog posts and courses/lessons as Markdown with YAML frontmatter (see its README);
+  loaded by `src/shared/lib/{posts,courses}.js`. `draft: true` shows only in dev and is stripped from builds.
+- Routing is `BrowserRouter` under `/cmo-porfolio/`; `public/404.html` + the script in `index.html`
+  make deep links work on GitHub Pages (and upgrade legacy `#/` links).
 - `public/` — static files served as-is.
 - `vite.config.js` sets the Pages `base`; `dist/` is the build output (deployed via `gh-pages`).
 - Presentational SPA — no backend. Contact uses EmailJS from the browser.

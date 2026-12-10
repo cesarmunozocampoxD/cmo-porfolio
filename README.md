@@ -34,9 +34,6 @@ cmo-porfolio/
 │   │   └── cesar-munoz-portfolio.pdf
 │   └── vite.svg
 ├── src/
-│   ├── assets/
-│   │   └── img/
-│   │       └── photo.jpg        # Profile photo
 │   ├── AboutMe.jsx              # Main portfolio component
 │   ├── App.jsx                  # Root component
 │   ├── Banner.jsx               # Banner component
@@ -70,7 +67,6 @@ cmo-porfolio/
    ```
 
 3. **Add your assets**
-   - Place your profile photo in `src/assets/img/photo.jpg`
    - Add PDF documents to `public/pdfs/` folder
 
 4. **Start development server**
@@ -93,7 +89,6 @@ const profile = {
     name: "Your Name",
     title: "Your Title",
     aboutMe: "Your description...",
-    photo: profilePhoto
   },
   experience: [...],
   education: [...],
@@ -135,7 +130,6 @@ npm run lint         # Run ESLint
 ## 📄 Features Overview
 
 ### Header Section
-- Professional profile photo
 - Name and title display
 - Call-to-action buttons (Contact Me, Download CV)
 
@@ -169,6 +163,23 @@ npm run lint         # Run ESLint
 
 ## 🌐 Deployment
 
+### Configurar el formulario de contacto con EmailJS
+
+El formulario utiliza EmailJS para enviar mensajes sin abrir el cliente de correo del visitante. Si las variables no están configuradas, conserva como respaldo el enlace `mailto:`.
+
+1. En EmailJS, conecta el servicio de correo que recibirá los mensajes.
+2. Crea una plantilla con las variables `{{name}}`, `{{email}}`, `{{subject}}` y `{{message}}`.
+3. Copia `.env.example` como `.env.local` y reemplaza los valores con el Service ID, Template ID y Public Key de tu cuenta.
+4. Reinicia el servidor de desarrollo para que Vite cargue las variables.
+
+```env
+VITE_EMAILJS_SERVICE_ID=service_xxxxxxx
+VITE_EMAILJS_TEMPLATE_ID=template_xxxxxxx
+VITE_EMAILJS_PUBLIC_KEY=xxxxxxxxxxxxxxx
+```
+
+Las variables `VITE_*` se incorporan durante la compilación. Configúralas también en el entorno desde el que ejecutes `npm run build` antes de publicar en GitHub Pages.
+
 ### GitHub Pages Deployment
 
 1. **Build the project**
@@ -197,9 +208,8 @@ npm run lint         # Run ESLint
 
 ### Common Issues
 
-1. **Image not loading**: Check file path in `src/assets/img/`
-2. **PDF not found**: Ensure PDFs are in `public/pdfs/` folder
-3. **Port conflicts**: Vite will automatically use next available port
+1. **PDF not found**: Ensure PDFs are in `public/pdfs/` folder
+2. **Port conflicts**: Vite will automatically use next available port
 
 ### Development Tips
 

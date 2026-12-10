@@ -1,11 +1,30 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Cesar Muñoz Ocampo — Senior Fullstack Developer specializing in Java Spring Boot, React, GCP, and AWS. Available for consulting, freelance projects, and technical mentoring." />
-    <title>Cesar Muñoz Ocampo | Senior Fullstack Developer</title>
+    <meta name="description" content="Cesar Muñoz Ocampo, desarrollador full stack senior. Artículos y cursos sobre desarrollo, arquitectura de software e inteligencia artificial; consultoría y mentoría técnica." />
+    <meta name="theme-color" content="#F7F5F0" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Cesar Muñoz Ocampo · Desarrollo, arquitectura de software e IA" />
+    <meta property="og:description" content="Artículos, cursos y consultoría sobre desarrollo, arquitectura de software e IA." />
+    <title>Cesar Muñoz Ocampo · Desarrollo, arquitectura de software e IA</title>
+    <script>
+      // GitHub Pages SPA support: restores the path that public/404.html encoded into the query
+      // string, and upgrades legacy hash links (/#/contact) to real paths.
+      (function (l) {
+        var base = '%BASE_URL%';
+        if (l.search[1] === '/') {
+          var decoded = l.search.slice(1).split('&').map(function (s) {
+            return s.replace(/~and~/g, '&');
+          }).join('?');
+          window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
+        } else if (l.hash.indexOf('#/') === 0) {
+          window.history.replaceState(null, null, base + l.hash.slice(2));
+        }
+      })(window.location);
+    </script>
   </head>
   <body>
     <div id="root"></div>

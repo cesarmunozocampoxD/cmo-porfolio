@@ -1,100 +1,73 @@
-import React from 'react';
-import './Contact.css';
-import {
-  Container,
-  Typography,
-  Grid,
-  Paper,
-  Stack,
-  IconButton,
-  Tooltip,
-} from '@mui/material';
-import { GitHub, LinkedIn, Email } from '@mui/icons-material';
-import ContactForm from './ContactForm';
+import { Box, Container, Grid, Link, Paper, Stack, Typography } from '@mui/material';
+import { Email, GitHub, LinkedIn } from '@mui/icons-material';
+import useDocumentTitle from '../../../shared/hooks/useDocumentTitle';
 import profile from '../../../shared/constants/profile';
+import ContactForm from './ContactForm';
+
+const channels = [
+  { icon: Email, label: 'Correo', value: profile.contact.email, href: `mailto:${profile.contact.email}` },
+  { icon: LinkedIn, label: 'LinkedIn', value: 'developer-cesar-munoz-ocampo', href: profile.contact.social.linkedin },
+  { icon: GitHub, label: 'GitHub', value: 'cesarmunozocampoxD', href: profile.contact.social.github },
+];
 
 const Contact = () => {
+  useDocumentTitle('Contacto');
   return (
-    <section className="contact-root">
-      <Container maxWidth="lg">
-        <div className="contact-header">
-          <Typography variant="overline" className="contact-overline">Let&apos;s Talk</Typography>
-          <Typography variant="h3" component="h2" className="contact-title">Get In Touch</Typography>
-          <Typography variant="body1" color="text.secondary" className="contact-subtitle">
-            Whether you have a project in mind, want to enroll in a course, or just want to say
-            hello &mdash; I&apos;d love to hear from you.
+    <Container maxWidth="lg" sx={{ py: { xs: 6, md: 10 } }}>
+      <Grid container spacing={{ xs: 6, md: 10 }}>
+        <Grid size={{ xs: 12, md: 5 }}>
+          <Typography variant="overline" component="p" color="primary" sx={{ mb: 2 }}>Contacto</Typography>
+          <Typography variant="h1">Hablemos.</Typography>
+          <Typography color="text.secondary" sx={{ mt: 3, fontSize: '1.15rem' }}>
+            Si tienes un proyecto en mente, quieres inscribirte en un curso, necesitas orientación o
+            simplemente deseas saludar, me encantará saber de ti. Respondo en uno o dos días hábiles.
           </Typography>
-        </div>
 
-        <Grid container spacing={3} alignItems="stretch" justifyContent="center">
-          {/* Info panel */}
-          <Grid item xs={12} md={4}>
-            <div className="contact-info-panel">
-              <div className="contact-info-body">
-                <div>
-                  <Typography variant="h5" className="contact-info-heading">Contact Info</Typography>
-                  <Typography variant="body2" className="contact-info-sub">
-                    I&apos;m open to consulting, freelance, and full-time roles. Response within 1&ndash;2 business days.
+          <Stack sx={{ mt: 6, borderTop: '1px solid', borderColor: 'divider' }}>
+            {channels.map(({ icon, label, value, href }) => {
+              const Icon = icon;
+              return (
+              <Link
+                key={label}
+                href={href}
+                target={href.startsWith('mailto:') ? undefined : '_blank'}
+                rel="noreferrer"
+                underline="none"
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 2,
+                  py: 2.5,
+                  borderBottom: '1px solid',
+                  borderColor: 'divider',
+                  color: 'text.primary',
+                  '&:hover .channel-value': { color: 'primary.main' },
+                }}
+              >
+                <Icon fontSize="small" sx={{ color: 'text.secondary' }} />
+                <Box sx={{ minWidth: 0 }}>
+                  <Typography variant="overline" component="p" color="text.secondary">{label}</Typography>
+                  <Typography className="channel-value" sx={{ fontWeight: 500, overflowWrap: 'anywhere', transition: 'color .15s ease' }}>
+                    {value}
                   </Typography>
-                </div>
-
-                <Stack direction="row" spacing={1.5} alignItems="center">
-                  <div className="contact-icon-box">
-                    <Email className="contact-icon" />
-                  </div>
-                  <div>
-                    <Typography variant="caption" className="contact-label">Email</Typography>
-                    <Typography
-                      variant="body2"
-                      component="a"
-                      href={`mailto:${profile.contact.email}`}
-                      className="contact-email-link"
-                    >
-                      {profile.contact.email}
-                    </Typography>
-                  </div>
-                </Stack>
-
-                <div>
-                  <Typography variant="caption" className="contact-label">Find me online</Typography>
-                  <Stack direction="row" spacing={1} className="contact-socials">
-                    <Tooltip title="GitHub">
-                      <IconButton
-                        size="small"
-                        className="contact-social-btn"
-                        onClick={() => window.open(profile.contact.social.github, '_blank')}
-                      >
-                        <GitHub fontSize="small" />
-                      </IconButton>
-                    </Tooltip>
-                    <Tooltip title="LinkedIn">
-                      <IconButton
-                        size="small"
-                        className="contact-social-btn"
-                        onClick={() => window.open(profile.contact.social.linkedin, '_blank')}
-                      >
-                        <LinkedIn fontSize="small" />
-                      </IconButton>
-                    </Tooltip>
-                  </Stack>
-                </div>
-              </div>
-            </div>
-          </Grid>
-
-          {/* Form panel */}
-          <Grid item xs={12} md={8}>
-            <Paper elevation={0} className="contact-form-panel">
-              <Typography variant="h6" className="contact-form-heading">Send a Message</Typography>
-              <Typography variant="body2" color="text.secondary" className="contact-form-sub">
-                Fill in the form below and I&apos;ll get back to you as soon as possible.
-              </Typography>
-              <ContactForm />
-            </Paper>
-          </Grid>
+                </Box>
+              </Link>
+              );
+            })}
+          </Stack>
         </Grid>
-      </Container>
-    </section>
+
+        <Grid size={{ xs: 12, md: 7 }}>
+          <Paper variant="outlined" sx={{ p: { xs: 3, md: 5 }, borderRadius: 5, borderColor: 'divider' }}>
+            <Typography variant="h3" component="h2">Envíame un mensaje</Typography>
+            <Typography color="text.secondary" sx={{ mt: 1, mb: 4 }}>
+              Completa el formulario y me pondré en contacto contigo lo antes posible.
+            </Typography>
+            <ContactForm />
+          </Paper>
+        </Grid>
+      </Grid>
+    </Container>
   );
 };
 
