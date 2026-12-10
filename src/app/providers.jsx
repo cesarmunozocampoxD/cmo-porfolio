@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
 import { ThemeProvider, CssBaseline, createTheme } from '@mui/material';
 
-const SERIF = '"Newsreader", "Iowan Old Style", Georgia, serif';
-const SANS = '"Geist", system-ui, -apple-system, "Segoe UI", sans-serif';
-const MONO = '"Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
+const SERIF = '"Newsreader Variable", "Iowan Old Style", Georgia, serif';
+const SANS = '"Geist Variable", system-ui, -apple-system, "Segoe UI", sans-serif';
+const MONO = '"Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace';
 
 const TOKENS = {
   light: {
