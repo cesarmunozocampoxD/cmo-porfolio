@@ -1,6 +1,6 @@
 import CodeIcon from '@mui/icons-material/Code';
-import StorageIcon from '@mui/icons-material/Storage';
-import CloudIcon from '@mui/icons-material/Cloud';
+import AccountTreeIcon from '@mui/icons-material/AccountTree';
+import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import SchoolIcon from '@mui/icons-material/School';
 import ExploreIcon from '@mui/icons-material/Explore';
 
@@ -13,18 +13,18 @@ const services = [
     highlights: ['React / JavaScript', 'Java y Spring Boot', 'APIs REST', 'Diseño adaptable'],
   },
   {
-    icon: StorageIcon,
-    title: 'Arquitectura backend y de APIs',
+    icon: AccountTreeIcon,
+    title: 'Arquitectura de software',
     description:
-      'Diseño e implementación de microservicios escalables, APIs REST y esquemas de bases de datos optimizados para el rendimiento y la mantenibilidad.',
-    highlights: ['Microservicios', 'PostgreSQL / MySQL / MongoDB', 'Caché con Redis', 'Diseño de APIs'],
+      'Diseño de sistemas escalables y mantenibles: microservicios, APIs, modelado de datos y decisiones de arquitectura documentadas para que tu equipo pueda evolucionarlas.',
+    highlights: ['Microservicios y APIs', 'Patrones de diseño', 'Modelado de datos', 'Revisión de arquitectura'],
   },
   {
-    icon: CloudIcon,
-    title: 'Infraestructura en la nube (GCP / AWS)',
+    icon: AutoAwesomeIcon,
+    title: 'Inteligencia artificial aplicada',
     description:
-      'Configuración de infraestructura en la nube, pipelines de CI/CD, contenerización con Docker y Kubernetes, y despliegue en Google Cloud Platform o AWS.',
-    highlights: ['GCP y AWS', 'Docker y Kubernetes', 'Pipelines de CI/CD', 'Seguridad en la nube'],
+      'Integración de inteligencia artificial en aplicaciones y flujos de trabajo: asistentes, automatización y uso de modelos de lenguaje mediante APIs, con criterios de calidad, costo y seguridad.',
+    highlights: ['Modelos de lenguaje (LLM)', 'Integración por API', 'Automatización', 'IA en el desarrollo'],
   },
   {
     icon: SchoolIcon,

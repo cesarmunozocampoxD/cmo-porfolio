@@ -1,5 +1,5 @@
-import React, { useState, useRef } from 'react';
-import './ContactForm.css';
+import { useState, useRef } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import emailjs from '@emailjs/browser';
 import {
   TextField,
@@ -8,8 +8,10 @@ import {
   CircularProgress,
   Snackbar,
   Alert,
+  Box,
 } from '@mui/material';
 import SendIcon from '@mui/icons-material/Send';
+import profile from '../../../shared/constants/profile';
 
 const SUBJECTS = [
   { value: 'general', label: 'Consulta general' },
@@ -25,10 +27,22 @@ const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || '';
 const EMAILJS_PUBLIC_KEY  = import.meta.env.VITE_EMAILJS_PUBLIC_KEY  || '';
 
 const initialForm   = { name: '', email: '', subject: 'general', message: '' };
+
+const formFromParams = (params) => {
+  const subject = params.get('asunto');
+  const course = params.get('curso');
+  return {
+    ...initialForm,
+    subject: SUBJECTS.some((s) => s.value === subject) ? subject : initialForm.subject,
+    message: course ? `Hola, César. Me interesa el curso «${course}».` : '',
+  };
+};
+
 const initialErrors = { name: '', email: '', message: '' };
 
 const ContactForm = () => {
-  const [form,     setForm]     = useState(initialForm);
+  const [params] = useSearchParams();
+  const [form,     setForm]     = useState(() => formFromParams(params));
   const [errors,   setErrors]   = useState(initialErrors);
   const [loading,  setLoading]  = useState(false);
   const [snackbar, setSnackbar] = useState({ open: false, severity: 'success', message: '' });
@@ -86,13 +100,13 @@ const ContactForm = () => {
       }
     } else {
       const subjectLabel = SUBJECTS.find((s) => s.value === form.subject)?.label || form.subject;
-      const mailtoUrl = `mailto:cesar_munozocampo@hotmail.com?subject=${encodeURIComponent(subjectLabel)}&body=${encodeURIComponent(`Nombre: ${form.name}\nCorreo electrónico: ${form.email}\n\n${form.message}`)}`;
+      const mailtoUrl = `mailto:${profile.contact.email}?subject=${encodeURIComponent(subjectLabel)}&body=${encodeURIComponent(`Nombre: ${form.name}\nCorreo electrónico: ${form.email}\n\n${form.message}`)}`;
       window.location.href = mailtoUrl;
     }
   };
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit} noValidate className="contact-form">
+    <Box component="form" ref={formRef} onSubmit={handleSubmit} noValidate sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
       <TextField
         fullWidth
         label="Nombre"
@@ -101,7 +115,7 @@ const ContactForm = () => {
         onChange={handleChange}
         error={Boolean(errors.name)}
         helperText={errors.name}
-        inputProps={{ maxLength: 100 }}
+        slotProps={{ htmlInput: { maxLength: 100 } }}
       />
       <TextField
         fullWidth
@@ -112,7 +126,7 @@ const ContactForm = () => {
         onChange={handleChange}
         error={Boolean(errors.email)}
         helperText={errors.email}
-        inputProps={{ maxLength: 200 }}
+        slotProps={{ htmlInput: { maxLength: 200 } }}
       />
       <TextField
         fullWidth
@@ -136,7 +150,7 @@ const ContactForm = () => {
         onChange={handleChange}
         error={Boolean(errors.message)}
         helperText={errors.message}
-        inputProps={{ maxLength: 2000 }}
+        slotProps={{ htmlInput: { maxLength: 2000 } }}
       />
       <Button
         type="submit"
@@ -145,7 +159,7 @@ const ContactForm = () => {
         fullWidth
         disabled={loading}
         endIcon={loading ? <CircularProgress size={18} color="inherit" /> : <SendIcon />}
-        className="contact-form-submit"
+        sx={{ py: 1.5 }}
       >
         {loading ? 'Enviando\u2026' : 'Enviar mensaje'}
       </Button>
@@ -160,12 +174,12 @@ const ContactForm = () => {
           onClose={() => setSnackbar((prev) => ({ ...prev, open: false }))}
           severity={snackbar.severity}
           variant="filled"
-          className="contact-form-alert"
+          sx={{ width: '100%' }}
         >
           {snackbar.message}
         </Alert>
       </Snackbar>
-    </form>
+    </Box>
   );
 };
 

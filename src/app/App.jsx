@@ -1,23 +1,35 @@
-import { useEffect, useState } from 'react';
-import { Routes, Route, Outlet } from 'react-router-dom';
-import { CssBaseline } from '@mui/material';
-import AboutMe from '../features/about/components/AboutMe.jsx';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
+import { Box } from '@mui/material';
 import MUIRoot from './providers.jsx';
-import Banner from '../shared/components/layout/Banner.jsx';
-import Services from '../features/services/components/Services.jsx';
-import Courses from '../features/courses/components/Courses.jsx';
-import Projects from '../features/projects/components/Projects.jsx';
-import Contact from '../features/contact/components/Contact.jsx';
+import Header from '../shared/components/layout/Header.jsx';
 import Footer from '../shared/components/layout/Footer.jsx';
 import ScrollToTopButton from '../shared/components/ui/ScrollToTopButton.jsx';
-import './App.css';
+import ScrollToTopOnNavigate from '../shared/components/ui/ScrollToTopOnNavigate.jsx';
+import PageLoader from '../shared/components/ui/PageLoader.jsx';
+
+const Home = lazy(() => import('../features/home'));
+const BlogList = lazy(() => import('../features/blog/components/BlogList.jsx'));
+const BlogPost = lazy(() => import('../features/blog/components/BlogPost.jsx'));
+const Courses = lazy(() => import('../features/courses/components/Courses.jsx'));
+const CourseDetail = lazy(() => import('../features/courses/components/CourseDetail.jsx'));
+const Lesson = lazy(() => import('../features/courses/components/Lesson.jsx'));
+const Services = lazy(() => import('../features/services'));
+const Projects = lazy(() => import('../features/projects'));
+const AboutMe = lazy(() => import('../features/about'));
+const Contact = lazy(() => import('../features/contact'));
+const NotFound = lazy(() => import('../shared/components/layout/NotFound.jsx'));
 
 function Layout({ mode, onToggleMode }) {
   return (
     <MUIRoot mode={mode}>
-      <CssBaseline />
-      <Banner mode={mode} onToggleMode={onToggleMode} />
-      <Outlet />
+      <ScrollToTopOnNavigate />
+      <Header mode={mode} onToggleMode={onToggleMode} />
+      <Box component="main" sx={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+        <Suspense fallback={<PageLoader />}>
+          <Outlet />
+        </Suspense>
+      </Box>
       <Footer />
       <ScrollToTopButton />
     </MUIRoot>
@@ -39,11 +51,20 @@ const getInitialMode = () => {
   return 'light';
 };
 
+const LEGACY_REDIRECTS = {
+  services: '/servicios',
+  courses: '/cursos',
+  projects: '/proyectos',
+  contact: '/contacto',
+  about: '/sobre-mi',
+};
+
 function App() {
   const [mode, setMode] = useState(getInitialMode);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', mode === 'dark');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', mode === 'dark' ? '#121110' : '#F7F5F0');
   }, [mode]);
 
   const toggleMode = () => {
@@ -61,11 +82,20 @@ function App() {
   return (
     <Routes>
       <Route element={<Layout mode={mode} onToggleMode={toggleMode} />}>
-        <Route path="/" element={<AboutMe />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/courses" element={<Courses />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/contact" element={<Contact />} />
+        <Route index element={<Home />} />
+        <Route path="blog" element={<BlogList />} />
+        <Route path="blog/:slug" element={<BlogPost />} />
+        <Route path="cursos" element={<Courses />} />
+        <Route path="cursos/:courseSlug" element={<CourseDetail />} />
+        <Route path="cursos/:courseSlug/:lessonSlug" element={<Lesson />} />
+        <Route path="servicios" element={<Services />} />
+        <Route path="proyectos" element={<Projects />} />
+        <Route path="sobre-mi" element={<AboutMe />} />
+        <Route path="contacto" element={<Contact />} />
+        {Object.entries(LEGACY_REDIRECTS).map(([from, to]) => (
+          <Route key={from} path={from} element={<Navigate to={to} replace />} />
+        ))}
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   );
