@@ -14,6 +14,7 @@ const BlogPost = lazy(() => import('../features/blog/components/BlogPost.jsx'));
 const Courses = lazy(() => import('../features/courses/components/Courses.jsx'));
 const CourseDetail = lazy(() => import('../features/courses/components/CourseDetail.jsx'));
 const Lesson = lazy(() => import('../features/courses/components/Lesson.jsx'));
+const AiSolutions = lazy(() => import('../features/ai-solutions'));
 const Services = lazy(() => import('../features/services'));
 const Projects = lazy(() => import('../features/projects'));
 const AboutMe = lazy(() => import('../features/about'));
@@ -88,6 +89,7 @@ function App() {
         <Route path="cursos" element={<Courses />} />
         <Route path="cursos/:courseSlug" element={<CourseDetail />} />
         <Route path="cursos/:courseSlug/:lessonSlug" element={<Lesson />} />
+        <Route path="soluciones-ia" element={<AiSolutions />} />
         <Route path="servicios" element={<Services />} />
         <Route path="proyectos" element={<Projects />} />
         <Route path="sobre-mi" element={<AboutMe />} />
