@@ -17,7 +17,6 @@ const SUBJECTS = [
   { value: 'general', label: 'Consulta general' },
   { value: 'consulting', label: 'Solicitud de consultoría' },
   { value: 'ai', label: 'Soluciones de IA para mi negocio' },
-  { value: 'course', label: 'Inscripción a un curso' },
   { value: 'hiring', label: 'Oportunidad laboral' },
 ];
 

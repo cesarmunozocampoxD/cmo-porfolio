@@ -7,9 +7,7 @@ import profile from '../../../shared/constants/profile';
 import services from '../../../shared/constants/services';
 import topics from '../../../shared/constants/topics';
 import { getPosts } from '../../../shared/lib/posts';
-import { getCourses } from '../../../shared/lib/courses';
 import PostListItem from '../../blog/components/PostListItem';
-import CourseCard from '../../courses/components/CourseCard';
 
 const sectionSx = { py: { xs: 8, md: 12 } };
 
@@ -77,17 +75,12 @@ const Hero = () => (
       <Grid size={{ xs: 12, md: 6 }}>
         <Typography color="text.secondary" sx={{ maxWidth: 560, fontSize: { md: '1.2rem' } }}>
           Soy {profile.personalInfo.name}, {profile.personalInfo.title.toLowerCase()} con más de
-          siete años construyendo aplicaciones web, APIs y microservicios. Aquí comparto artículos,
-          cursos y lo que aprendo en el camino.
+          siete años construyendo aplicaciones web, APIs y microservicios. Aquí comparto artículos
+          y lo que aprendo en el camino.
         </Typography>
-        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ mt: 4 }}>
-          <Button component={RouterLink} to="/blog" variant="contained" size="large" endIcon={<ArrowForward />}>
-            Leer el blog
-          </Button>
-          <Button component={RouterLink} to="/cursos" variant="outlined" size="large">
-            Explorar cursos
-          </Button>
-        </Stack>
+        <Button component={RouterLink} to="/blog" variant="contained" size="large" endIcon={<ArrowForward />} sx={{ mt: 4 }}>
+          Leer el blog
+        </Button>
       </Grid>
 
       <Grid size={{ xs: 12, md: 6 }}>
@@ -125,19 +118,6 @@ const LatestPosts = () => {
     </Box>
   );
 };
-
-const FeaturedCourses = () => (
-  <Container maxWidth="lg" sx={sectionSx}>
-    <SectionHeading eyebrow="Cursos" title="Aprende conmigo" actionLabel="Todos los cursos" actionTo="/cursos" />
-    <Grid container spacing={3}>
-      {getCourses().slice(0, 3).map((course, index) => (
-        <Grid key={course.slug} size={{ xs: 12, sm: 6, md: 4 }}>
-          <CourseCard course={course} index={index} />
-        </Grid>
-      ))}
-    </Grid>
-  </Container>
-);
 
 const ServicesStrip = () => (
   <Box sx={{ ...sectionSx, bgcolor: 'background.subtle' }}>
@@ -193,7 +173,6 @@ const Home = () => {
     <>
       <Hero />
       <LatestPosts />
-      <FeaturedCourses />
       <ServicesStrip />
       <AboutTeaser />
     </>
