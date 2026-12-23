@@ -3,6 +3,7 @@ import { Box, Button, Container, Divider, Grid, Link, Stack, Typography } from '
 import ArrowOutward from '@mui/icons-material/ArrowOutward';
 import navigation from '../../constants/navigation';
 import profile from '../../constants/profile';
+import { SITE_NAME } from '../../constants/site';
 import Logo from './Logo';
 
 const columnTitleSx = { color: 'text.secondary', display: 'block', mb: 2 };
@@ -54,7 +55,7 @@ const Footer = () => (
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ justifyContent: 'space-between', alignItems: { sm: 'center' } }}>
         <Logo />
         <Typography variant="body2" color="text.secondary">
-          © {new Date().getFullYear()} {profile.personalInfo.name}. Escrito y construido con React.
+          © {new Date().getFullYear()} {SITE_NAME}, por {profile.personalInfo.name}. Escrito y construido con React.
         </Typography>
       </Stack>
     </Container>
