@@ -95,7 +95,7 @@ const ContactForm = () => {
         console.error(
           `EmailJS no pudo enviar el mensaje. Estado: ${error?.status ?? 'desconocido'}. Detalle: ${error?.text ?? 'sin detalle'}`,
         );
-        setSnackbar({ open: true, severity: 'error', message: 'No fue posible enviar el mensaje. Intenta escribirme directamente por correo.' });
+        setSnackbar({ open: true, severity: 'error', message: 'No fue posible enviar el mensaje. Intenta de nuevo en unos minutos o escríbeme por LinkedIn.' });
       } finally {
         setLoading(false);
       }

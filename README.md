@@ -157,7 +157,7 @@ npm run lint         # Run ESLint
 - PDF documentation links
 
 ### Contact Section
-- Direct email contact
+- Contact form powered by EmailJS
 - Social media links (GitHub, LinkedIn)
 - Interactive social icons
 
