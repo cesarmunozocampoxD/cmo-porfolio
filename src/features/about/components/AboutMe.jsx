@@ -89,7 +89,7 @@ const AboutMe = () => {
         <Typography sx={{ fontFamily: (t) => t.typography.fontFamilySerif, fontSize: { xs: '1.15rem', md: '1.25rem' }, lineHeight: 1.75, '& a': { color: 'primary.main' } }}>
           En el siguiente capítulo de mi historia quiero continuar creciendo hacia la arquitectura de
           software mientras comparto lo que he aprendido mediante{' '}
-          <RouterLink to="/blog">artículos</RouterLink> y <RouterLink to="/cursos">cursos</RouterLink>.
+          <RouterLink to="/blog">artículos</RouterLink>.
           También busco ofrecer consultoría técnica y desarrollar proyectos independientes en los que
           pueda reunir mi experiencia, perspectiva de nube y enfoque colaborativo.
         </Typography>
