@@ -4,6 +4,8 @@ import InsightsIcon from '@mui/icons-material/Insights';
 import SmartToyOutlinedIcon from '@mui/icons-material/SmartToyOutlined';
 import IntegrationInstructionsOutlinedIcon from '@mui/icons-material/IntegrationInstructionsOutlined';
 
+export const IDEA_VALIDATOR_URL = 'https://validador-ideas.fly.dev';
+
 export const aiSolutions = [
   {
     icon: ForumOutlinedIcon,

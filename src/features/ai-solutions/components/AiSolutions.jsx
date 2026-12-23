@@ -1,10 +1,11 @@
 import { Link as RouterLink } from 'react-router-dom';
 import { Box, Button, Chip, Container, Grid, Stack, Typography } from '@mui/material';
 import ArrowForward from '@mui/icons-material/ArrowForward';
+import Launch from '@mui/icons-material/Launch';
 import PageHeader from '../../../shared/components/ui/PageHeader';
 import SectionHeading from '../../../shared/components/ui/SectionHeading';
 import useDocumentTitle from '../../../shared/hooks/useDocumentTitle';
-import { aiProcess, aiSolutions } from '../../../shared/constants/aiSolutions';
+import { aiProcess, aiSolutions, IDEA_VALIDATOR_URL } from '../../../shared/constants/aiSolutions';
 
 const CONTACT_PATH = '/contacto?asunto=ai';
 
@@ -126,9 +127,14 @@ const AiSolutions = () => {
         title="Inteligencia artificial que trabaja para tu negocio"
         description="Diseño e implemento soluciones de IA a la medida: asistentes que conocen tu negocio, análisis automáticos de inventario y ventas, y agentes que se encargan de las tareas repetitivas para que tu equipo se enfoque en lo importante."
       >
-        <Button component={RouterLink} to={CONTACT_PATH} variant="contained" size="large" endIcon={<ArrowForward />} sx={{ mt: 4 }}>
-          Platiquemos de tu proyecto
-        </Button>
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mt: 4, alignItems: { sm: 'center' } }}>
+          <Button component={RouterLink} to={CONTACT_PATH} variant="contained" size="large" endIcon={<ArrowForward />}>
+            Platiquemos de tu proyecto
+          </Button>
+          <Button href={IDEA_VALIDATOR_URL} target="_blank" rel="noreferrer" variant="outlined" size="large" endIcon={<Launch />}>
+            Prueba el validador
+          </Button>
+        </Stack>
       </PageHeader>
       <ValueProposition />
       <SolutionsList />
