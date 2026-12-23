@@ -44,14 +44,24 @@ const profile = {
       type: 'Intermedio',
     },
     {
-      period: 'Marzo de 2018 - Mayo de 2022',
-      title: 'Desarrollador junior',
-      institution: 'Desarrollo web full stack',
+      period: 'Marzo de 2019 - Mayo de 2022',
+      title: 'Desarrollador web full stack',
+      institution: 'DSV Air & Sea S.A. de C.V.',
       description:
         'Desarrollo de aplicaciones web con tecnologías como HTML, CSS, JavaScript y PHP. Participación en proyectos ágiles y colaboración con equipos multidisciplinarios.',
       autobiography:
-        'Comencé mi trayectoria profesional en el desarrollo web en marzo de 2018. Crear aplicaciones con HTML, CSS, JavaScript y PHP me dio una base práctica en todo el entorno web. Esos primeros proyectos también me acercaron al desarrollo ágil y a la colaboración con equipos multidisciplinarios, dos prácticas que siguen formando parte de mi trabajo.',
+        'En marzo de 2019 me incorporé a DSV Air & Sea como desarrollador web full stack. Crear aplicaciones con HTML, CSS, JavaScript y PHP me dio una base práctica en todo el entorno web. Esos proyectos también me acercaron al desarrollo ágil y a la colaboración con equipos multidisciplinarios, dos prácticas que siguen formando parte de mi trabajo.',
       type: 'Junior',
+    },
+    {
+      period: 'Agosto de 2018 - Febrero de 2019',
+      title: 'Desarrollador Java',
+      institution: 'Grupo Metalmecánica Cruz S.A. de C.V.',
+      description:
+        'Beca de seis meses como desarrollador Java, mi primera experiencia profesional en el desarrollo de software.',
+      autobiography:
+        'Mi trayectoria profesional comenzó en agosto de 2018 con una beca de seis meses como desarrollador Java en Grupo Metalmecánica Cruz. Fue mi primer acercamiento al desarrollo de software fuera del aula.',
+      type: 'Becario',
     },
   ],
   education: [
