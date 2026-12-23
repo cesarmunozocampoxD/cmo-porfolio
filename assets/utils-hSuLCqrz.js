@@ -1,4 +1,4 @@
-import{p as t,b as c,i as d,a as u,r as p}from"./markdown-DJs9XJfj.js";import{L as m}from"./index-BPhPdMp-.js";const g=`---\r
+import{p as t,b as c,i as d,a as u,r as p}from"./markdown-DJs9XJfj.js";import{L as m}from"./index-Bpeo8sBx.js";const g=`---\r
 title: Código limpio y arquitectura\r
 level: Avanzado\r
 duration: 7 horas\r
