@@ -1,11 +1,10 @@
 import { Box, Container, Grid, Link, Paper, Stack, Typography } from '@mui/material';
-import { Email, GitHub, LinkedIn } from '@mui/icons-material';
+import { GitHub, LinkedIn } from '@mui/icons-material';
 import useDocumentTitle from '../../../shared/hooks/useDocumentTitle';
 import profile from '../../../shared/constants/profile';
 import ContactForm from './ContactForm';
 
 const channels = [
-  { icon: Email, label: 'Correo', value: profile.contact.email, href: `mailto:${profile.contact.email}` },
   { icon: LinkedIn, label: 'LinkedIn', value: 'developer-cesar-munoz-ocampo', href: profile.contact.social.linkedin },
   { icon: GitHub, label: 'GitHub', value: 'cesarmunozocampoxD', href: profile.contact.social.github },
 ];
@@ -30,7 +29,7 @@ const Contact = () => {
               <Link
                 key={label}
                 href={href}
-                target={href.startsWith('mailto:') ? undefined : '_blank'}
+                target="_blank"
                 rel="noreferrer"
                 underline="none"
                 sx={{

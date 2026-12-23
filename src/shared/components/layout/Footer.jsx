@@ -36,9 +36,6 @@ const Footer = () => (
         <Grid size={{ xs: 6, md: 3 }}>
           <Typography variant="overline" sx={columnTitleSx}>Contacto</Typography>
           <Stack spacing={1.25}>
-            <Link href={`mailto:${profile.contact.email}`} sx={{ ...linkSx, wordBreak: 'break-all' }}>
-              Correo
-            </Link>
             <Link href={profile.contact.social.linkedin} target="_blank" rel="noreferrer" sx={linkSx}>
               LinkedIn ↗
             </Link>
