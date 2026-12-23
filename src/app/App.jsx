@@ -16,7 +16,7 @@ const CourseDetail = lazy(() => import('../features/courses/components/CourseDet
 const Lesson = lazy(() => import('../features/courses/components/Lesson.jsx'));
 const AiSolutions = lazy(() => import('../features/ai-solutions'));
 const Services = lazy(() => import('../features/services'));
-const Projects = lazy(() => import('../features/projects'));
+const Work = lazy(() => import('../features/work'));
 const AboutMe = lazy(() => import('../features/about'));
 const Contact = lazy(() => import('../features/contact'));
 const NotFound = lazy(() => import('../shared/components/layout/NotFound.jsx'));
@@ -55,7 +55,8 @@ const getInitialMode = () => {
 const LEGACY_REDIRECTS = {
   services: '/servicios',
   courses: '/cursos',
-  projects: '/proyectos',
+  projects: '/trabajo',
+  proyectos: '/trabajo',
   contact: '/contacto',
   about: '/sobre-mi',
 };
@@ -91,7 +92,7 @@ function App() {
         <Route path="cursos/:courseSlug/:lessonSlug" element={<Lesson />} />
         <Route path="soluciones-ia" element={<AiSolutions />} />
         <Route path="servicios" element={<Services />} />
-        <Route path="proyectos" element={<Projects />} />
+        <Route path="trabajo" element={<Work />} />
         <Route path="sobre-mi" element={<AboutMe />} />
         <Route path="contacto" element={<Contact />} />
         {Object.entries(LEGACY_REDIRECTS).map(([from, to]) => (
