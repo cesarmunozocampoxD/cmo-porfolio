@@ -24,18 +24,28 @@ const profile = {
   },
   experience: [
     {
-      period: 'Septiembre de 2022 - Actualidad',
-      title: 'Desarrollador backend',
-      institution: 'COPPEL S.A. de C.V.',
+      period: 'Noviembre de 2025 - Actualidad',
+      title: 'Consultor sr',
+      institution: 'Axity',
       description:
-        'Desarrollo de microservicios con APIs REST desplegados en entornos de desarrollo, QA y producción en GCP, colaborando con equipos ágiles.',
+        'Consultoría y desarrollo de software con Java y MySQL, en modalidad remota.',
       autobiography:
-        'En septiembre de 2022 me incorporé a COPPEL como desarrollador backend. Mi trabajo se ha centrado en microservicios con APIs REST para entornos de desarrollo, QA y producción en GCP. La colaboración en equipos ágiles ha fortalecido mi manera de crear servicios orientados a necesidades operativas reales.',
+        'En noviembre de 2025 me incorporé a Axity como consultor sr. Desde ahí aplico mi experiencia en Java y bases de datos a proyectos de consultoría, trabajando en remoto.',
       type: 'Senior',
     },
     {
-      period: 'Mayo de 2022 - Agosto de 2022',
-      title: 'Desarrollador backend',
+      period: 'Agosto de 2022 - Noviembre de 2025',
+      title: 'Desarrollador Java Sr',
+      institution: 'Coppel',
+      description:
+        'Desarrollo de microservicios con APIs REST desplegados en entornos de desarrollo, QA y producción en GCP, colaborando con equipos ágiles.',
+      autobiography:
+        'En agosto de 2022 me incorporé a Coppel como desarrollador Java sr. Mi trabajo se centró en microservicios con APIs REST para entornos de desarrollo, QA y producción en GCP. La colaboración en equipos ágiles fortaleció mi manera de crear servicios orientados a necesidades operativas reales.',
+      type: 'Senior',
+    },
+    {
+      period: 'Mayo de 2021 - Agosto de 2022',
+      title: 'Desarrollador Java',
       institution: 'BranchBit S.A. de C.V.',
       description:
         'Desarrollo y mantenimiento de servicios con APIs REST, desplegados en entornos de desarrollo, QA y producción en GCP.',
@@ -44,24 +54,14 @@ const profile = {
       type: 'Intermedio',
     },
     {
-      period: 'Marzo de 2019 - Mayo de 2022',
-      title: 'Desarrollador web full stack',
-      institution: 'DSV Air & Sea S.A. de C.V.',
+      period: 'Marzo de 2018 - Abril de 2021',
+      title: 'Developer IT BCM, LATAM',
+      institution: 'DSV - Global Transport and Logistics',
       description:
         'Desarrollo de aplicaciones web con tecnologías como HTML, CSS, JavaScript y PHP. Participación en proyectos ágiles y colaboración con equipos multidisciplinarios.',
       autobiography:
-        'En marzo de 2019 me incorporé a DSV Air & Sea como desarrollador web full stack. Crear aplicaciones con HTML, CSS, JavaScript y PHP me dio una base práctica en todo el entorno web. Esos proyectos también me acercaron al desarrollo ágil y a la colaboración con equipos multidisciplinarios, dos prácticas que siguen formando parte de mi trabajo.',
+        'Comencé mi trayectoria profesional en marzo de 2018 en DSV. Crear aplicaciones con HTML, CSS, JavaScript y PHP me dio una base práctica en todo el entorno web. Esos primeros proyectos también me acercaron al desarrollo ágil y a la colaboración con equipos multidisciplinarios, dos prácticas que siguen formando parte de mi trabajo.',
       type: 'Junior',
-    },
-    {
-      period: 'Agosto de 2018 - Febrero de 2019',
-      title: 'Desarrollador Java',
-      institution: 'Grupo Metalmecánica Cruz S.A. de C.V.',
-      description:
-        'Beca de seis meses como desarrollador Java, mi primera experiencia profesional en el desarrollo de software.',
-      autobiography:
-        'Mi trayectoria profesional comenzó en agosto de 2018 con una beca de seis meses como desarrollador Java en Grupo Metalmecánica Cruz. Fue mi primer acercamiento al desarrollo de software fuera del aula.',
-      type: 'Becario',
     },
   ],
   education: [
