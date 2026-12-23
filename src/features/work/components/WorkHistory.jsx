@@ -18,16 +18,18 @@ const WorkHistory = ({ items }) => (
         <Typography variant="overline" component="p" color="text.secondary" sx={{ pt: { md: 0.5 } }}>
           {item.period}
         </Typography>
-        <div>
+        <Box>
           <Stack direction="row" sx={{ alignItems: 'center', flexWrap: 'wrap', gap: 1.5 }}>
             <Typography variant="h4" component="h3">{item.institution}</Typography>
             {item.type && <Chip label={item.type} size="small" variant="outlined" />}
           </Stack>
           <Typography color="primary" sx={{ fontWeight: 500, mt: 0.5 }}>{item.title}</Typography>
-          <Typography color="text.secondary" sx={{ mt: 1.5, maxWidth: 640 }}>
-            {item.description}
-          </Typography>
-        </div>
+          {item.description && (
+            <Typography color="text.secondary" sx={{ mt: 1.5, maxWidth: 640 }}>
+              {item.description}
+            </Typography>
+          )}
+        </Box>
       </Box>
     ))}
   </Box>
