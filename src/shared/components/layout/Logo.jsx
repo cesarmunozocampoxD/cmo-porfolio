@@ -1,5 +1,6 @@
 import { Link as RouterLink } from 'react-router-dom';
 import { Box, Typography } from '@mui/material';
+import { SITE_NAME } from '../../constants/site';
 
 const Logo = ({ onClick }) => (
   <Typography
@@ -17,7 +18,7 @@ const Logo = ({ onClick }) => (
       whiteSpace: 'nowrap',
     }}
   >
-    Cesar Muñoz
+    {SITE_NAME}
     <Box component="span" sx={{ color: 'primary.main' }}>.</Box>
   </Typography>
 );
