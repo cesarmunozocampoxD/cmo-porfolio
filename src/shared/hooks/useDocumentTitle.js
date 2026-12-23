@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
-
-const SITE_NAME = 'Cesar Muñoz Ocampo';
+import { SITE_NAME } from '../constants/site';
 
 const useDocumentTitle = (title) => {
   useEffect(() => {

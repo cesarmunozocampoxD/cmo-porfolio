@@ -1,4 +1,4 @@
-# 🚀 Cesar Muñoz Ocampo - Portfolio Website
+# 🚀 CMO Labs — sitio de Cesar Muñoz Ocampo
 
 A modern, responsive portfolio website built with React, Vite, and Material-UI showcasing my professional experience, projects, and skills as a Senior Fullstack Developer.
 
