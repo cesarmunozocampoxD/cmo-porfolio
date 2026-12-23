@@ -18,8 +18,8 @@ const Contact = () => {
           <Typography variant="overline" component="p" color="primary" sx={{ mb: 2 }}>Contacto</Typography>
           <Typography variant="h1">Hablemos.</Typography>
           <Typography color="text.secondary" sx={{ mt: 3, fontSize: '1.15rem' }}>
-            Si tienes un proyecto en mente, quieres inscribirte en un curso, necesitas orientación o
-            simplemente deseas saludar, me encantará saber de ti. Respondo en uno o dos días hábiles.
+            Si tienes un proyecto en mente, necesitas orientación o simplemente deseas saludar,
+            me encantará saber de ti. Respondo en uno o dos días hábiles.
           </Typography>
 
           <Stack sx={{ mt: 6, borderTop: '1px solid', borderColor: 'divider' }}>
