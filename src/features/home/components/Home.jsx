@@ -1,6 +1,7 @@
 import { Link as RouterLink } from 'react-router-dom';
 import { Box, Button, Container, Grid, Link, Stack, Typography } from '@mui/material';
 import ArrowForward from '@mui/icons-material/ArrowForward';
+import Launch from '@mui/icons-material/Launch';
 import SectionHeading from '../../../shared/components/ui/SectionHeading';
 import useDocumentTitle from '../../../shared/hooks/useDocumentTitle';
 import profile from '../../../shared/constants/profile';
@@ -8,6 +9,8 @@ import services from '../../../shared/constants/services';
 import topics from '../../../shared/constants/topics';
 import { getPosts } from '../../../shared/lib/posts';
 import PostListItem from '../../blog/components/PostListItem';
+import ValidatorDemo from '../../ai-solutions/components/ValidatorDemo';
+import { IDEA_VALIDATOR_URL } from '../../../shared/constants/aiSolutions';
 
 const sectionSx = { py: { xs: 8, md: 12 } };
 
@@ -78,9 +81,14 @@ const Hero = () => (
           siete años construyendo aplicaciones web, APIs y microservicios. Aquí comparto artículos
           y lo que aprendo en el camino.
         </Typography>
-        <Button component={RouterLink} to="/blog" variant="contained" size="large" endIcon={<ArrowForward />} sx={{ mt: 4 }}>
-          Leer el blog
-        </Button>
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mt: 4, alignItems: { xs: 'stretch', sm: 'center' } }}>
+          <Button component={RouterLink} to="/blog" variant="contained" size="large" endIcon={<ArrowForward />}>
+            Leer el blog
+          </Button>
+          <Button href={IDEA_VALIDATOR_URL} target="_blank" rel="noreferrer" variant="outlined" size="large" endIcon={<Launch />}>
+            Valida tu idea con IA
+          </Button>
+        </Stack>
       </Grid>
 
       <Grid size={{ xs: 12, md: 6 }}>
@@ -99,6 +107,61 @@ const Hero = () => (
       ))}
     </Grid>
   </Container>
+);
+
+const validatorPoints = [
+  { title: 'Viabilidad', description: 'Mercado, competencia y modelo de ingresos.' },
+  { title: 'Alcance', description: 'Qué incluye una primera versión y con qué tecnología.' },
+  { title: 'Presupuesto', description: 'Rango estimado de inversión y tiempos.' },
+];
+
+const ValidatorPromo = () => (
+  <Box component="section" sx={{ ...sectionSx, bgcolor: 'background.subtle', borderTop: '1px solid', borderColor: 'divider' }}>
+    <Container maxWidth="lg">
+      <Grid container spacing={{ xs: 5, md: 8 }} sx={{ alignItems: 'center' }}>
+        <Grid size={{ xs: 12, md: 6 }}>
+          <Typography variant="overline" component="p" color="primary">
+            Soluciones IA · Pruébalo ahora
+          </Typography>
+          <Typography variant="h2" sx={{ mt: 1 }}>
+            ¿Tienes una idea de aplicación? Valídala con un panel de agentes de IA
+          </Typography>
+          <Typography color="text.secondary" sx={{ mt: 2.5, fontSize: { md: '1.1rem' } }}>
+            Cuéntala en un chat y un equipo de agentes especialistas la analiza contigo en minutos.
+            Al final obtienes un resumen listo para cotizar.
+          </Typography>
+          <Box component="ul" sx={{ listStyle: 'none', p: 0, m: 0, mt: 3, borderTop: '1px solid', borderColor: 'divider' }}>
+            {validatorPoints.map((point, index) => (
+              <Box
+                component="li"
+                key={point.title}
+                sx={{ display: 'grid', gridTemplateColumns: '40px 1fr', gap: 1.5, alignItems: 'baseline', py: 1.75, borderBottom: '1px solid', borderColor: 'divider' }}
+              >
+                <Typography sx={{ fontFamily: (t) => t.typography.fontFamilyMono, fontSize: '0.875rem', color: 'primary.main' }}>
+                  {String(index + 1).padStart(2, '0')}
+                </Typography>
+                <Typography>
+                  <Box component="strong" sx={{ fontWeight: 600 }}>{point.title}.</Box>{' '}
+                  <Box component="span" sx={{ color: 'text.secondary' }}>{point.description}</Box>
+                </Typography>
+              </Box>
+            ))}
+          </Box>
+          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mt: 4, alignItems: { xs: 'stretch', sm: 'center' } }}>
+            <Button href={IDEA_VALIDATOR_URL} target="_blank" rel="noreferrer" variant="contained" size="large" endIcon={<Launch />} sx={{ whiteSpace: 'nowrap' }}>
+              Prueba el validador
+            </Button>
+            <Button component={RouterLink} to="/soluciones-ia" size="large" endIcon={<ArrowForward />} sx={{ whiteSpace: 'nowrap' }}>
+              Ver Soluciones IA
+            </Button>
+          </Stack>
+        </Grid>
+        <Grid size={{ xs: 12, md: 6 }}>
+          <ValidatorDemo />
+        </Grid>
+      </Grid>
+    </Container>
+  </Box>
 );
 
 const LatestPosts = () => {
@@ -172,6 +235,7 @@ const Home = () => {
   return (
     <>
       <Hero />
+      <ValidatorPromo />
       <LatestPosts />
       <ServicesStrip />
       <AboutTeaser />
