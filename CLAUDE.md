@@ -26,7 +26,8 @@ No TypeScript, no test runner (yet), no typecheck step.
   make deep links work on GitHub Pages (and upgrade legacy `#/` links).
 - `public/` — static files served as-is.
 - `vite.config.js` sets the Pages `base`; `dist/` is the build output (deployed via `gh-pages`).
-- Presentational SPA — no backend. Contact uses EmailJS from the browser.
+- Presentational SPA — no backend. Contact uses EmailJS from the browser; an optional reCAPTCHA v2
+  widget (`VITE_RECAPTCHA_SITE_KEY`) guards the send and EmailJS verifies its token.
 
 ## Conventions
 

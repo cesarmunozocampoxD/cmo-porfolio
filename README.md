@@ -157,7 +157,7 @@ npm run lint         # Run ESLint
 - PDF documentation links
 
 ### Contact Section
-- Contact form powered by EmailJS
+- Contact form powered by EmailJS, with optional reCAPTCHA v2 anti-spam verification
 - Social media links (GitHub, LinkedIn)
 - Interactive social icons
 
@@ -179,6 +179,22 @@ VITE_EMAILJS_PUBLIC_KEY=xxxxxxxxxxxxxxx
 ```
 
 Las variables `VITE_*` se incorporan durante la compilación. Configúralas también en el entorno desde el que ejecutes `npm run build` antes de publicar en GitHub Pages.
+
+### Proteger el formulario con reCAPTCHA
+
+El formulario puede exigir un captcha (reCAPTCHA v2, casilla «No soy un robot») antes de enviar. EmailJS valida el token en sus servidores, así que el captcha no se puede saltar llamando a su API directamente. Es opcional: sin `VITE_RECAPTCHA_SITE_KEY` el formulario funciona igual que antes.
+
+1. En la [consola de reCAPTCHA](https://www.google.com/recaptcha/admin/create) registra un sitio de tipo **reCAPTCHA v2 → casilla «No soy un robot»** (es el tipo que verifica EmailJS; una clave v3 o invisible no sirve) y agrega los dominios `cesarmunozocampoxd.github.io` y `localhost`.
+2. Agrega la **Site Key** a `.env.local`:
+
+```env
+VITE_RECAPTCHA_SITE_KEY=xxxxxxxxxxxxxxx
+```
+
+3. Compila y publica el sitio (`npm run deploy`) para que el formulario ya envíe el token.
+4. En EmailJS abre la plantilla → pestaña **Settings** → activa **Enable reCAPTCHA V2 verification** y pega la **Secret Key**. La Secret Key solo vive en EmailJS: no la pongas en el repositorio ni en variables `VITE_*`.
+
+Respeta el orden de los pasos 3 y 4: si activas la verificación en EmailJS antes de publicar el sitio con el captcha, los envíos del formulario fallarán.
 
 ### GitHub Pages Deployment
 
