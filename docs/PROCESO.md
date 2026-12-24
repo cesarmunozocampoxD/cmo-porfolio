@@ -13,7 +13,7 @@ propia guía en `validador-ideas/docs/PROCESO.md`.
 
 | Herramienta | Para qué |
 | --- | --- |
-| Node.js 20 o superior + npm | Instalar dependencias, servidor de desarrollo, compilar y desplegar |
+| Node.js 20 o 22+ con npm | Instalar dependencias, servidor de desarrollo, compilar y desplegar. `package.json` no fija `engines`; el mínimo lo ponen react-router-dom 7 (Node 20) y Vite 6 (no admite Node 21) |
 | Git | Ramas, commits y la publicación a `gh-pages` |
 | GitHub CLI (`gh`) | Abrir y revisar PRs desde la terminal (opcional; también se puede desde la web) |
 | Editor con ESLint | El único chequeo automático del código es `npm run lint` |
@@ -143,6 +143,12 @@ solo abre `mailto:`):
 
 ```powershell
 Select-String -Path dist\assets\*.js -Pattern "service_" -List
+```
+
+Ese comando es de PowerShell (Windows). En Git Bash, macOS o Linux:
+
+```bash
+grep -l "service_" dist/assets/*.js
 ```
 
 Si no devuelve nada, falta `.env.local` o está incompleto.
