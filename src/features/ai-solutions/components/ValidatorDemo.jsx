@@ -4,7 +4,7 @@ import demoWebm from '../assets/validador-demo.webm';
 import demoPoster from '../assets/validador-demo.jpg';
 
 const ValidatorDemo = () => {
-  const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)', { noSsr: true });
   return (
     <Box
       component="video"

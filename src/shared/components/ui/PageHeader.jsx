@@ -15,8 +15,8 @@ const PageHeader = ({ eyebrow, title, description, children, media, maxWidth = '
         sx={
           media && {
             display: 'grid',
-            gridTemplateColumns: { xs: '1fr', md: 'minmax(0, 1fr) minmax(0, 440px)' },
-            gap: { xs: 5, md: 8 },
+            gridTemplateColumns: { xs: '1fr', lg: 'minmax(0, 1fr) minmax(0, 440px)' },
+            gap: { xs: 5, lg: 8 },
             alignItems: 'center',
           }
         }
@@ -29,7 +29,7 @@ const PageHeader = ({ eyebrow, title, description, children, media, maxWidth = '
           )}
           {children}
         </div>
-        {media && <Box sx={{ mt: { md: 3 } }}>{media}</Box>}
+        {media && <Box sx={{ mt: { lg: 3 }, maxWidth: { xs: 520, lg: 'none' } }}>{media}</Box>}
       </Box>
     </Container>
   </Box>
