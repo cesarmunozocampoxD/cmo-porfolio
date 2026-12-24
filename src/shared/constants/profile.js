@@ -124,12 +124,12 @@ const profile = {
       isPrivate: false,
     },
     {
-      title: 'API de aoe.gg',
-      desc: 'API REST personal desarrollada con Java y Spring Boot, desplegada en AWS para proporcionar datos relacionados con el juego.',
-      techStack: ['Java', 'Spring Boot', 'AWS', 'MySQL'],
-      pdfLink: '/cmo-porfolio/pdfs/aoe-api-project.pdf',
-      githubLink: 'https://github.com/cesarmunozocampoxD/age.gg',
-      demoLink: null,
+      title: 'Validador de ideas',
+      desc: 'Aplicación web donde un panel de agentes de IA analiza tu idea de aplicación y te responde con observaciones para validarla antes de construirla.',
+      techStack: ['React', 'TypeScript', 'Hono', 'Claude API', 'Fly.io'],
+      pdfLink: null,
+      githubLink: 'https://github.com/cesarmunozocampoxD/validador-ideas',
+      demoLink: 'https://validador-ideas.fly.dev',
       isPrivate: false,
     },
     {
