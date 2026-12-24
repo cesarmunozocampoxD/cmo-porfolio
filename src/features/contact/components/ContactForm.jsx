@@ -78,6 +78,7 @@ const ContactForm = () => {
       next.message = 'El mensaje debe tener al menos 10 caracteres.'; valid = false;
     }
     if (CAPTCHA_ENABLED && !captchaToken) {
+      // Keeps the "could not load" error: asking to tick a widget that never rendered would mislead.
       next.captcha = errors.captcha || CAPTCHA_REQUIRED; valid = false;
     }
     setErrors(next);
