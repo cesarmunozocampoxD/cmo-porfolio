@@ -4,6 +4,7 @@ import ArrowForward from '@mui/icons-material/ArrowForward';
 import Launch from '@mui/icons-material/Launch';
 import PageHeader from '../../../shared/components/ui/PageHeader';
 import SectionHeading from '../../../shared/components/ui/SectionHeading';
+import ValidatorDemo from './ValidatorDemo';
 import useDocumentTitle from '../../../shared/hooks/useDocumentTitle';
 import { aiProcess, aiSolutions, IDEA_VALIDATOR_URL } from '../../../shared/constants/aiSolutions';
 
@@ -126,6 +127,7 @@ const AiSolutions = () => {
         eyebrow="Soluciones IA"
         title="Inteligencia artificial que trabaja para tu negocio"
         description="Diseño e implemento soluciones de IA a la medida: asistentes que conocen tu negocio, análisis automáticos de inventario y ventas, y agentes que se encargan de las tareas repetitivas para que tu equipo se enfoque en lo importante."
+        media={<ValidatorDemo />}
       >
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mt: 4, alignItems: { sm: 'center' } }}>
           <Button component={RouterLink} to={CONTACT_PATH} variant="contained" size="large" endIcon={<ArrowForward />}>
